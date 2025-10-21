@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For My Tanu ❤️</title>
+    <style>
+        /* Reset and base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            position: relative;
+            height: 100vh;
+            background: #ffb3d9;
+            transition: background 1s ease-in-out;
+            user-select: none;
+        }
+
+        /* Background warm color fade animation */
+        body.warm-fade-0 { background: #ffb3d9; }
+        body.warm-fade-1 { background: #ff9fcc; }
+        body.warm-fade-2 { background: #ff8ac1; }
+        body.warm-fade-3 { background: #ff7ab8; }
+        body.warm-fade-4 { background: #ff65aa; }
+        body.warm-fade-5 { background: #ff4997; }
+        body.warm-fade-6 { background: #ff2a85; }
+        body.warm-fade-7 { background: #ff1f7a; }
+        body.warm-fade-8 { background: #ff0e6a; }
+        body.warm-fade-9 { background: #ff0072; }
+
+        /* Dreamy Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd4e8 50%, #ffc4df 75%, #ffb3d9 100%);
+            filter: blur(80px);
+            z-index: -2;
+        }
+        .background::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,182,193,0.3) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0,0) rotate(0deg); }
+            33% { transform: translate(30px,-30px) rotate(120deg); }
+            66% { transform: translate(-20px,20px) rotate(240deg); }
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.6);
+            animation: floatUp 8s ease-in infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Fireflies (preserved) */
+        .firefly {
+            position: fixed;
+            background: radial-gradient(circle, #fffecd, #fffecd 30%, transparent 60%);
+            border-radius: 50%;
+            width: 8px;
+            height: 8px;
+            opacity: 0.8;
+            box-shadow: 0 0 8px 2px #fffecd;
+            animation-name: fireflyGlow;
+            animation-duration: 4s;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in-out;
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes fireflyGlow {
+            0%, 100% { opacity: 0.8; transform: translateY(0) scale(1); }
+            50% { opacity: 0.3; transform: translateY(-15px) scale(1.3); }
+        }
+
+        /* Page Container */
+        .page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            padding: 20px;
+            z-index: 10;
+            /* Scroll fix for Page 5 (now page 6) */
+            overflow-y: auto; 
+        }
+        .page.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Page 1 Home with typing animation (preserved) */
+        .home-content {
+            text-align: center;
+            animation: fadeIn 2s ease;
+            position: relative;
+            overflow: visible;
+            max-width: 600px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .home-content h1 {
+            font-size: 5rem;
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ffb6c1, #ff69b4, #ff1493);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+            margin-bottom: 20px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            animation: gradientShift 3s ease infinite, glow 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+            cursor: default;
+            min-height: 90px;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 20, 147, 1));
+            }
+        }
+        .home-subtitle {
+            font-size: 2rem;
+            color: #ff1493;
+            margin-bottom: 15px;
+            font-style: italic;
+            animation: fadeIn 2.5s ease;
+        }
+        .home-content p {
+            font-size: 1.3rem;
+            color: #c71585;
+            margin-bottom: 40px;
+            animation: fadeIn 3s ease;
+        }
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+            animation: sparkleFloat 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes sparkleFloat {
+            0%, 100% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: translateY(-30px) scale(1);
+                opacity: 1;
+            }
+        }
+        .sparkle:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 30%; right: 20%; animation-delay: 0.5s; }
+        .sparkle:nth-child(3) { top: 60%; left: 10%; animation-delay: 1s; }
+        .sparkle:nth-child(4) { top: 50%; right: 15%; animation-delay: 1.5s; }
+        .sparkle:nth-child(5) { top: 70%; left: 25%; animation-delay: 2s; }
+        .sparkle:nth-child(6) { top: 40%; right: 30%; animation-delay: 2.5s; }
+
+        /* Button with pulsing glow (preserved) */
+        .btn, .nav-dot, .audio-btn, .memory-card, .change-poem-btn, .meter-click-btn, .photo-container {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 10px 2px rgba(255, 20, 147, 0.6); }
+            50% { box-shadow: 0 0 25px 5px rgba(255, 20, 147, 1); }
+        }
+        .btn, .meter-click-btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #ff1493, #ff69b4, #ff1493);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn:hover, .meter-click-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            background-position: 100% 0;
+        }
+
+        /* Navigation Dots (preserved) */
+        .nav-dots {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+            user-select: none;
+        }
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .nav-dot.active {
+            background: #ff1493;
+            transform: scale(1.5);
+        }
+        .nav-dot:hover {
+            background: #ff69b4;
+            transform: scale(1.3);
+        }
+
+        /* Audio Control (preserved) */
+        .audio-control {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 1000;
+        }
+        .audio-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.8);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease;
+        }
+        .audio-btn:hover {
+            background: #ff1493;
+            transform: scale(1.1);
+        }
+
+        /* Timer Page (preserved, reverting to initial state) */
+        .timer-content {
+            text-align: center;
+            max-width: 800px;
+            position: relative;
+            padding: 40px 20px;
+            background: rgba(255, 240, 245, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 0 20px #ff69b4aa;
+            color: #a3336b;
+        }
+        .timer-content h2 {
+            font-size: 2.5rem;
+            color: #c71585;
+            margin-bottom: 10px;
+            user-select: text;
+        }
+        .timer-display {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        .time-unit {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+            min-width: 100px;
+            user-select: text;
+        }
+        .time-unit .number {
+            font-size: 2.5rem;
+            color: #ff1493;
+            font-weight: bold;
+        }
+        .time-unit .label {
+            font-size: 1rem;
+            color: #c71585;
+            margin-top: 5px;
+        }
+        #monthCelebration {
+            font-size: 1.4rem;
+            color: #ff0080;
+            font-weight: bold;
+            margin-bottom: 15px;
+            user-select: text;
+        }
+        #birthdayCountdown {
+            font-size: 1.3rem;
+            color: #b30059;
+            margin-bottom: 25px;
+            font-style: italic;
+            user-select: text;
+        }
+        
+        /* Poem Section (preserved) */
+        .poem-section {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            color: #8b0045;
+            font-style: italic;
+            font-size: 1.2rem;
+            line-height: 1.9;
+            position: relative;
+            overflow: visible;
+            user-select: text;
+        }
+        .poem-text {
+            animation: poemFade 1s ease;
+            white-space: pre-line;
+            min-height: 100px;
+        }
+        @keyframes poemFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .change-poem-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .change-poem-btn:hover {
+            background: #ff1493;
+            transform: scale(1.05);
+        }
+
+        /* Love Notes Section (preserved) */
+        .love-notes-section {
+            max-width: 600px;
+            background: rgba(255, 240, 245, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px auto 40px;
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.3);
+            color: #7a0033;
+            font-family: 'Bradley Hand', cursive, 'Georgia', serif;
+            user-select: text;
+        }
+        .love-notes-section h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #b30059;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        .love-notes-section textarea {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid #ff99cc;
+            padding: 15px;
+            font-family: 'Bradley Hand', cursive;
+            font-size: 1.2rem;
+            resize: none;
+            min-height: 80px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease;
+        }
+        .love-notes-section textarea:focus {
+            outline: none;
+            border-color: #ff4da6;
+            box-shadow: 0 0 10px #ff66b3;
+        }
+        .love-notes-section .notes-list {
+            max-height: 180px;
+            overflow-y: auto;
+            margin-top: 10px;
+            border-top: 1px solid #ff99cc;
+            padding-top: 10px;
+        }
+        .love-notes-section .note-item {
+            background: #ffe6f0;
+            border-radius: 10px;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Bradley Hand', cursive;
+            font-size: 1.1rem;
+            box-shadow: inset 0 0 5px #ff99cc;
+        }
+        .love-notes-section .note-text {
+            white-space: pre-wrap;
+            word-break: break-word;
+            flex-grow: 1;
+        }
+        .love-notes-section .note-del-btn {
+            background: #ff3366;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            width: 22px;
+            height: 22px;
+            font-weight: bold;
+            margin-left: 10px;
+            flex-shrink: 0;
+            transition: background 0.3s ease;
+        }
+        .love-notes-section .note-del-btn:hover {
+            background: #ff1a40;
+        }
+        .love-notes-section .add-note-btn {
+            background: #ff69b4;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            color: white;
+            font-size: 1.1rem;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+        .love-notes-section .add-note-btn:hover {
+            background: #ff1493;
+        }
+
+        /* Page 3: Her Smile */
+        /* Page 4: Her Eyes */
+        .smile-content, .eyes-content {
+            text-align: center;
+            max-width: 800px;
+            color: #c71585;
+        }
+        .smile-content h2, .eyes-content h2 {
+            font-size: 3rem;
+            color: #ff1493;
+            margin-bottom: 40px;
+        }
+        .photo-container {
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+            transition: all 0.5s ease;
+            position: relative;
+            cursor: pointer; 
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+        .photo-container:hover {
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.8);
+            transform: scale(1.05);
+        }
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none; 
+        }
+
+        /* Page 5: Jainwin Moments: Photo Grid */
+        .memories-content {
+            max-width: 1000px;
+            width: 100%;
+            overflow-y: auto;
+            max-height: 90vh; 
+            padding: 0 15px;
+        }
+        .memories-content h2 {
+            font-size: 2.5rem;
+            color: #ff1493;
+            margin-bottom: 30px;
+            text-align: center;
+            user-select: none;
+        }
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .memory-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+            cursor: pointer; 
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            user-select: none;
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+        .memory-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
+        }
+        .memory-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #ff69b4;
+            pointer-events: none; 
+        }
+        .memory-caption {
+            padding: 15px;
+            color: #8b0045;
+            font-size: 1rem;
+            text-align: center;
+            white-space: pre-line;
+            user-select: text;
+        }
+        
+        /* Love Meter Styles for Page 5 */
+        #loveMeterContainer {
+            margin: 30px auto;
+            text-align: center;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        #loveMeterTitle {
+            font-size: 1.8rem;
+            color: #ff1493;
+            font-weight: bold;
+        }
+        #loveMeterBox {
+             width: 100%;
+             display: flex;
+             align-items: center;
+             gap: 20px;
+        }
+        #loveMeter {
+            flex-grow: 1;
+            height: 40px;
+            background: #fff0f5;
+            border: 2px solid #ff69b4;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: default; 
+            transition: transform 0.1s;
+        }
+        #loveMeterFill {
+            height: 100%;
+            width: 0%; 
+            background: linear-gradient(90deg, #ffb6c1, #ff1493, #ff69b4);
+            transition: width 0.4s ease-out; 
+            position: relative;
+            z-index: 1;
+        }
+        #loveMeterValue {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #8b0045;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-shadow: 0 0 5px #ffc0cb;
+            z-index: 2;
+        }
+        /* Button Style */
+        .meter-click-btn {
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 10px;
+            box-shadow: none;
+        }
+        .meter-click-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+        /* End Button Style */
+        .kiss-burst {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 10001;
+            pointer-events: none;
+        }
+        .kiss-burst span {
+            font-size: 3rem;
+            opacity: 0;
+            animation: kissFloat 1.5s ease-out forwards;
+        }
+        @keyframes kissFloat {
+            0% { transform: translateY(50px) scale(0); opacity: 0; }
+            50% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { opacity: 0; }
+        }
+        /* END Love Meter Styles */
+
+        /* Overlay for image captions (preserved) */
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(139, 0, 69, 0.9);
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 10000;
+            padding: 20px;
+            text-align: center;
+            color: #ffc0cb;
+            font-size: 1.8rem;
+            font-family: 'Georgia', serif;
+        }
+        #overlay.active {
+            display: flex; 
+            opacity: 1;
+            pointer-events: all;
+        }
+        #overlay img {
+            max-width: 80%;
+            max-height: 60vh;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.9);
+        }
+        #overlay .caption {
+            max-width: 90%;
+            font-style: italic;
+            line-height: 1.4;
+        }
+        #overlay .close-btn {
+            margin-top: 25px;
+            background: #ff1493;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 40px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 20, 147, 0.7);
+            transition: background 0.3s ease;
+        }
+        #overlay .close-btn:hover {
+            background: #ff69b4;
+        }
+
+        /* Quotes / poem generator button (repurposed for Page 5) */
+        .quote-btn {
+            margin: 10px auto 30px;
+            display: block;
+            background: #ff69b4;
+            padding: 14px 40px;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+        .quote-btn:hover {
+            background: #ff1493;
+        }
+
+        /* Page 6 Forever */
+        .forever-content {
+            text-align: center;
+            max-width: 700px;
+            color: #8b0045;
+            user-select: text;
+            /* Ensure content respects padding and scrolls if needed */
+            padding: 50px 0; 
+        }
+        .forever-content h2 {
+            font-size: 3rem;
+            color: #ff1493;
+            margin-bottom: 50px;
+        }
+        .pulsing-heart {
+            font-size: 8rem;
+            color: #ff1493;
+            animation: pulse 1.5s ease-in-out infinite;
+            margin-bottom: 40px;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .forever-message {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            position: relative;
+        }
+        .forever-message p {
+            font-size: 1.5rem;
+            color: #8b0045;
+            line-height: 2;
+            font-style: italic;
+            white-space: pre-line;
+        }
+        
+        /* FIX: Infinity loop perfect drawing animation - CSS Prep*/
+        .infinity-animation {
+            width: 250px;
+            height: 100px;
+            margin: 0 auto 30px;
+            filter: drop-shadow(0 0 15px #ff1493);
+            animation: infinityFloat 3s ease-in-out infinite alternate;
+        }
+        @keyframes infinityFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.05); }
+        }
+        .infinity-animation path {
+            fill: none;
+            stroke: #ff1493;
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            /* Dash array and offset will be set by JavaScript for precision */
+            stroke-dasharray: var(--infinity-path-length, 210); 
+            stroke-dashoffset: var(--infinity-path-length, 210); 
+            animation: drawInfinity 5s linear infinite alternate; 
+        }
+        /* UPDATED KEYFRAMES: Cycle from fully invisible (offset 210) to fully visible (offset 0) */
+        @keyframes drawInfinity {
+            0% {
+                /* Start: Fully invisible (will use dynamic CSS variable) */
+                stroke-dashoffset: var(--infinity-path-length, 210); 
+            }
+            100% {
+                /* End: Fully visible */
+                stroke-dashoffset: 0; 
+            }
+        }
+        /* END FIX: Infinity loop drawing animation */
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .home-content h1 {
+                font-size: 3rem;
+            }
+            .home-subtitle {
+                font-size: 1.5rem;
+            }
+            .timer-content h2,
+            .smile-content h2,
+            .eyes-content h2, 
+            .forever-content h2 {
+                font-size: 2rem;
+            }
+            .photo-container {
+                width: 300px;
+                height: 300px;
+            }
+            .time-unit {
+                padding: 15px 20px;
+                min-width: 80px;
+            }
+            .time-unit .number {
+                font-size: 2rem;
+            }
+            .pulsing-heart {
+                font-size: 5rem;
+            }
+            .nav-dots {
+                right: 15px;
+            }
+            .audio-control {
+                bottom: 20px;
+                left: 20px;
+            }
+            .infinity-animation {
+                width: 150px;
+                height: 75px;
+                margin-bottom: 20px;
+            }
+            #loveMeterBox {
+                flex-direction: column;
+                gap: 10px;
+            }
+            #loveMeter {
+                width: 100%;
+            }
+            #overlay img {
+                max-width: 90%;
+                max-height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body class="warm-fade-0" tabindex="0">
+
+    <div class="background"></div>
+
+    <div id="hearts-container"></div>
+
+    <script>
+        // Create multiple fireflies spread randomly with random glow animation delays
+        const fireflyCount = 25;
+        for(let i=0;i<fireflyCount;i++){
+            let firefly = document.createElement('div');
+            firefly.className = 'firefly';
+            firefly.style.top = (Math.random() * 100) + 'vh';
+            firefly.style.left = (Math.random() * 100) + 'vw';
+            firefly.style.animationDelay = (Math.random() * 4) + 's';
+            firefly.style.width = firefly.style.height = (Math.random() * 6 + 4) + 'px';
+            document.body.appendChild(firefly);
+        }
+    </script>
+
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <div class="nav-dots" aria-label="Page Navigation">
+        <div class="nav-dot active" data-page="0" tabindex="0" role="button" aria-label="Go to Home Page"></div>
+        <div class="nav-dot" data-page="1" tabindex="0" role="button" aria-label="Go to Timer and Poems Page"></div>
+        <div class="nav-dot" data-page="2" tabindex="0" role="button" aria-label="Go to Her Smile Page"></div>
+        <div class="nav-dot" data-page="3" tabindex="0" role="button" aria-label="Go to Her Eyes Page"></div> 
+        <div class="nav-dot" data-page="4" tabindex="0" role="button" aria-label="Go to Jainwin Moments Page"></div>
+        <div class="nav-dot" data-page="5" tabindex="0" role="button" aria-label="Go to Forever Page"></div>
+    </div>
+
+    <div class="audio-control">
+        <button class="audio-btn" id="audioToggle" aria-pressed="false" aria-label="Toggle background music">🔇</button>
+        <audio id="background-audio" src="perfect.mp3" loop preload="auto"></audio>
+    </div>
+
+    <div class="page active" id="page1" role="region" aria-label="Home Page">
+        <div class="home-content">
+            <h1 id="typedHeading" aria-live="polite"></h1>
+            <p class="home-subtitle">You are my everything</p>
+            <p>Welcome to a place made just for you, where every moment is about us</p>
+            <button class="btn" onclick="goToPage(1)" aria-label="Enter My Heart">Enter My Heart 💕</button>
+        </div>
+    </div>
+
+    <div class="page" id="page2" role="region" aria-label="Time Since We First Talked">
+        <div class="timer-content" tabindex="0">
+            <h2>Time Since We First Talked</h2>
+
+            <div id="monthCelebration" aria-live="polite"></div>
+            <div id="birthdayCountdown" aria-live="polite"></div>
+
+            <div class="timer-display">
+                <div class="time-unit" aria-live="polite">
+                    <div class="number" id="months">0</div>
+                    <div class="label">Months</div>
+                </div>
+                <div class="time-unit" aria-live="polite">
+                    <div class="number" id="days">0</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="time-unit" aria-live="polite">
+                    <div class="number" id="hours">0</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="time-unit" aria-live="polite">
+                    <div class="number" id="minutes">0</div>
+                    <div class="label">Minutes</div>
+                </div>
+                <div class="time-unit" aria-live="polite">
+                    <div class="number" id="seconds">0</div>
+                    <div class="label">Seconds</div>
+                </div>
+            </div>
+
+            <div class="poem-section" aria-label="Current Poem">
+                <div class="poem-text" id="poemText" tabindex="0"></div>
+                <button class="change-poem-btn" id="changePoemBtn2" aria-label="Read Another Poem">Read Another ❤️</button>
+            </div>
+
+            <section class="love-notes-section" aria-label="Love Notes Section">
+                <h3>Love Notes 💌</h3>
+                <textarea id="loveNoteInput" placeholder="Write your love note here..." aria-label="Love note input"></textarea>
+                <button class="add-note-btn" id="addLoveNoteBtn" aria-label="Add Love Note">Add Note</button>
+                <div class="notes-list" id="loveNotesList" aria-live="polite" tabindex="0"></div>
+            </section>
+        </div>
+    </div>
+
+    <div class="page" id="page3" role="region" aria-label="Her Smile Page">
+        <div class="smile-content">
+            <h2>Her Smile ✨</h2>
+            <div class="photo-container clickable-photo" tabindex="0" aria-label="Tanu's Smile Image">
+                <img src="tanu.jpeg" alt="Tanu's Smile" data-caption="The light that brightens every moment of my life" />
+            </div>
+            <p style="margin-top: 30px; font-size: 1.3rem; color: #c71585; font-style: italic;" tabindex="0">
+                The light that brightens every moment of my life
+            </p>
+        </div>
+    </div>
+
+    
+    <div class="page" id="page4" role="region" aria-label="Her Eyes Page">
+        <div class="eyes-content">
+            <h2>Her Eyes 👀</h2>
+            <div class="photo-container clickable-photo" tabindex="0" aria-label="Tanu's Beautiful Eyes Image">
+                <img src="photo7.jpg" alt="Tanu's Beautiful Eyes" data-caption="A universe I could get lost in forever." />
+            </div>
+            <p style="margin-top: 30px; font-size: 1.3rem; color: #c71585; font-style: italic;" tabindex="0">
+                A universe I could get lost in forever.
+            </p>
+        </div>
+    </div>
+    
+    <div class="page" id="page5" role="region" aria-label="Jainwin Moments Page">
+        <div class="memories-content">
+            <h2>Jainwin Moments</h2>
+            <div class="photo-grid" role="list">
+                <div class="memory-card" role="listitem" tabindex="0" aria-label="Photo 1 with caption: A Memory to Cherish">
+                    <img src="photo1.png" alt="Memory Photo 1" data-caption="A Memory to Cherish" />
+                    <div class="memory-caption">A Memory to Cherish</div>
+                </div>
+                <div class="memory-card" role="listitem" tabindex="0" aria-label="Photo 2 with caption: Your Confession">
+                    <img src="photo2.png" alt="Your Confession" data-caption="Your Confession" />
+                    <div class="memory-caption">Your Confession</div>
+                </div>
+                <div class="memory-card" role="listitem" tabindex="0" aria-label="Photo 3 with caption: Awwww Lelelele>>>>🫶🏻">
+                    <img src="photo3.jpg" alt="Awwww Lelelele>>>>🫶🏻" data-caption="Awwww Lelelele>>>>🫶🏻" />
+                    <div class="memory-caption">Awwww Lelelele>>>>🫶🏻</div>
+                </div>
+                <div class="memory-card" role="listitem" tabindex="0" aria-label="Photo 4 with caption: The Day You Stole My Peace ✨">
+                    <img src="photo4.jpeg" alt="The Day You Stole My Peace" data-caption="The Day You Stole My Peace ✨<br/><small>A moment of pure magic</small>" />
+                    <div class="memory-caption">The Day You Stole My Peace ✨<br/><small>A moment of pure magic</small></div>
+                </div>
+                <div class="memory-card" role="listitem" tabindex="0" aria-label="Photo 5 with caption: Your Smile That Lights Up My World">
+                    <img src="photo5.jpeg" alt="Your Smile That Lights Up My World" data-caption="Your Smile That Lights Up My World" />
+                    <div class="memory-caption">Your Smile That Lights Up My World</div>
+                </div>
+                <div class="memory-card" role="listitem" tabindex="0" aria-label="Photo 6 with caption: My pretty babieee>>>>💕">
+                    <img src="photo6.jpeg" alt="My pretty babieee>>>>💕" data-caption="My pretty babieee>>>>💕" />
+                    <div class="memory-caption">My pretty babieee>>>>💕&gt;&gt;&gt;&gt;</div>
+                </div>
+            </div>
+
+            <div id="loveMeterContainer">
+                <div id="loveMeterTitle">Fill the Love Meter to 100% 😍</div>
+                <div id="loveMeterBox">
+                    <div id="loveMeter" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" role="progressbar" aria-label="Interactive Love Meter">
+                        <div id="loveMeterFill"></div>
+                        <div id="loveMeterValue">0%</div>
+                    </div>
+                    <button class="meter-click-btn" id="loveMeterClickBtn" aria-label="Click here to fill the love meter">Click here</button>
+                </div>
+            </div>
+            <button class="quote-btn" id="quoteChangeBtn" aria-label="Change Romantic Quote or Poem">Show Another Quote ❤️</button>
+            <div aria-live="polite" id="quoteDisplay" style="max-width:600px; margin:15px auto; font-style: italic; color:#b30059; font-size: 1.3rem; text-align: center; user-select: text;"></div>
+        </div>
+    </div>
+
+    <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayCaption" tabindex="-1">
+        <img id="overlayImg" src="" alt="" />
+        <div class="caption" id="overlayCaption"></div>
+        <button class="close-btn" id="overlayCloseBtn" aria-label="Close Image Overlay">&times; Close</button>
+    </div>
+
+    <div class="page" id="page6" role="region" aria-label="Forever Page">
+        <div class="forever-content" tabindex="0">
+            <h2>For Always</h2>
+            
+            <svg class="infinity-animation" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50" aria-hidden="true" focusable="false">
+                <path id="infinityPath" d="M10,25 C10,5 40,5 50,25 C60,45 90,45 90,25 C90,5 60,5 50,25"/>
+            </svg>
+            <div class="pulsing-heart" aria-hidden="true">❤️</div>
+            <div class="forever-message">
+                <p>
+                    In every heartbeat, in every breath,<br />
+                    You are my today and all my tomorrows.<br />
+                    Thank you for being you, my Tanu.<br />
+                    Forever yours. 💕
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables and constants (preserved)
+        const fadeClassCount = 10;
+        let fadeIndex = 0;
+        // NOTE: Start date for timer calculation
+        const startDate = new Date('2025-03-31T14:00:00'); 
+        const monthCelebrationElem = document.getElementById('monthCelebration');
+        const birthdayCountdownElem = document.getElementById('birthdayCountdown');
+        const pages = document.querySelectorAll('.page');
+        const navDots = document.querySelectorAll('.nav-dot');
+        let currentPage = 0;
+        const overlay = document.getElementById('overlay');
+        const overlayImg = document.getElementById('overlayImg');
+        const overlayCaption = document.getElementById('overlayCaption');
+        const overlayCloseBtn = document.getElementById('overlayCloseBtn');
+        const memoryCards = document.querySelectorAll('.memory-card, .clickable-photo'); 
+        let lastFocusedCard = null;
+        
+        // **NEW FIX** - Infinity Animation Path Length Calculation
+        function setInfinityPathLength() {
+            const infinityPath = document.getElementById('infinityPath');
+            // Check if the element exists and the browser supports getTotalLength
+            if (infinityPath && infinityPath.getTotalLength) {
+                // Calculate the precise length of the SVG path
+                const length = infinityPath.getTotalLength();
+                
+                // Find the parent SVG element
+                const svg = infinityPath.closest('.infinity-animation');
+                
+                // Set the length as a CSS variable on the SVG or an ancestor
+                // The CSS is configured to read this variable
+                if (svg) {
+                    svg.style.setProperty('--infinity-path-length', `${length}px`);
+                }
+                
+                // Fallback for older browsers (not strictly needed, but safe)
+                infinityPath.style.strokeDasharray = length;
+                infinityPath.style.strokeDashoffset = length;
+            }
+        }
+        
+        // Run the calculation once the document structure is ready
+        // Use an event listener to ensure SVG is rendered before calculating length
+        window.addEventListener('load', setInfinityPathLength);
+
+
+        // Background color fade (preserved)
+        setInterval(() => {
+            document.body.classList.remove(`warm-fade-${fadeIndex}`);
+            fadeIndex = (fadeIndex + 1) % fadeClassCount;
+            document.body.classList.add(`warm-fade-${fadeIndex}`);
+        }, 1000);
+
+        // Floating Hearts Animation (preserved)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+        setInterval(createHeart, 800);
+
+        // Page Navigation (UPDATED for new page count)
+        function goToPage(pageIndex) {
+            if (pageIndex < 0 || pageIndex >= pages.length) return;
+            pages[currentPage].classList.remove('active');
+            navDots[currentPage].classList.remove('active');
+            currentPage = pageIndex;
+            pages[currentPage].classList.add('active');
+            navDots[currentPage].classList.add('active');
+        }
+        navDots.forEach(dot => {
+            dot.addEventListener('click', () => { 
+                goToPage(parseInt(dot.dataset.page));
+            });
+            dot.addEventListener('keydown', e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    goToPage(parseInt(dot.dataset.page));
+                }
+            });
+        });
+
+        // Timer Calculation & Month Completion Celebration & Birthday Countdown (Page 2 - preserved)
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+
+            const seconds = Math.floor(diff / 1000) % 60;
+            const minutes = Math.floor(diff / 1000 / 60) % 60;
+            const hours = Math.floor(diff / 1000 / 60 / 60) % 24;
+            // Original logic for days and months (approximate)
+            const days = Math.floor(diff / 1000 / 60 / 60 / 24) % 30;
+            const months = Math.floor(diff / 1000 / 60 / 60 / 24 / 30);
+
+            document.getElementById('seconds').textContent = seconds;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('days').textContent = days;
+            document.getElementById('months').textContent = months;
+
+            // Celebrate month completion every time months updates
+            if (days === 0 && hours === 0 && minutes === 0 && seconds === 0) {
+                monthCelebrationElem.textContent = `🎉 Celebrated ${months} month${months > 1 ? 's' : ''} together! 🎉`;
+                setTimeout(() => monthCelebrationElem.textContent = '', 5000);
+            }
+
+            updateBirthdayCountdown(now);
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Birthday Countdown (April 2) (Page 2 - preserved)
+        function updateBirthdayCountdown(current) {
+            let currentYear = current.getFullYear();
+            let birthdayThisYear = new Date(currentYear, 3, 2); // April is month 3 (0-based)
+            if (current > birthdayThisYear) {
+                birthdayThisYear = new Date(currentYear + 1, 3, 2);
+            }
+            const diff = birthdayThisYear - current;
+            const daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            birthdayCountdownElem.textContent = `💖 ${daysLeft} day${daysLeft > 1 ? 's' : ''} until her Birthday (April 2)! 💖`;
+        }
+
+        // Poems Array for Page 2 (preserved)
+        const poemsPage2 = [
+            "In your eyes, I find my home,\nIn your smile, my heart has known,\nEvery moment spent with you,\nMakes my dreams forever true.",
+            "You are the sunrise in my sky,\nThe reason for my every sigh,\nWith you, my world is painted bright,\nYou are my day, my star, my night.",
+            "When you laugh, the world stands still,\nMy heart races, it always will,\nYou're the melody in my song,\nWith you is where I belong.",
+            "Your voice is like a gentle breeze,\nThat puts my wandering heart at ease,\nIn every word you softly say,\nI find more reasons every day.",
+            "Like flowers bloom in morning dew,\nMy love grows deeper, strong and true,\nTanu, you's my sweetest rhyme,\nMy forever, for all time.",
+            "Distance cannot measure love,\nYou're my angel from above,\nIn my thoughts, you always stay,\nBrightening each and every day."
+        ];
+
+        let currentPoemIndex2 = 0;
+        function changePoem2() {
+            currentPoemIndex2 = (currentPoemIndex2 + 1) % poemsPage2.length;
+            const poemText = document.getElementById('poemText');
+            poemText.style.animation = 'none';
+            setTimeout(() => {
+                poemText.textContent = poemsPage2[currentPoemIndex2];
+                poemText.style.animation = 'poemFade 1s ease';
+            }, 50);
+        }
+        document.getElementById('poemText').textContent = poemsPage2[0];
+        document.getElementById('changePoemBtn2').addEventListener('click', changePoem2);
+
+        // Quotes for Page 5 (previously page 4, must differ from Page 2)
+        const quotesPage5 = [
+            "Every love story is beautiful, but ours is my favorite.",
+            "You stole my heart, but I'll let you keep it.",
+            "You are my happy place, my safe harbor, my greatest adventure.",
+            "I look at you and see the rest of my life in front of my eyes.",
+            "The best view is always the one I share with you.",
+            "The thought of you makes my ordinary moments extraordinary."
+        ];
+
+        // Quotes / poem generator on Page 5
+        const quoteDisplay = document.getElementById('quoteDisplay');
+        const quoteChangeBtn = document.getElementById('quoteChangeBtn');
+        let quoteIndex5 = 0;
+
+        function showNextQuote5() {
+            quoteIndex5 = (quoteIndex5 + 1) % quotesPage5.length;
+            quoteDisplay.style.opacity = 0;
+            setTimeout(() => {
+                quoteDisplay.textContent = quotesPage5[quoteIndex5];
+                quoteDisplay.style.opacity = 1;
+            }, 400);
+        }
+        quoteChangeBtn.addEventListener('click', showNextQuote5);
+        quoteDisplay.textContent = quotesPage5[0];
+
+        // Typing animation for page 1 heading (preserved)
+        const headingText = "Hi, my Love ❤️";
+        const typedHeadingElem = document.getElementById('typedHeading');
+        let typingIndex = 0;
+        function typeHeading() {
+            if (typingIndex <= headingText.length) {
+                typedHeadingElem.textContent = headingText.slice(0, typingIndex);
+                typingIndex++;
+                setTimeout(typeHeading, 120);
+            }
+        }
+        typeHeading();
+
+        // Audio Control for perfect.mp3 (preserved)
+        const audioToggle = document.getElementById('audioToggle');
+        const audio = document.getElementById('background-audio');
+        let audioPlaying = false;
+
+        audioToggle.addEventListener('click', () => {
+            audioPlaying = !audioPlaying;
+            if (audioPlaying) {
+                audio.play();
+                audioToggle.textContent = '🔊';
+                audioToggle.setAttribute('aria-pressed', 'true');
+            } else {
+                audio.pause();
+                audioToggle.textContent = '🔇';
+                audioToggle.setAttribute('aria-pressed', 'false');
+            }
+        });
+
+        // Keyboard Navigation left/right arrows (preserved)
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName.toLowerCase() === 'textarea') return;
+            if (e.key === 'ArrowRight' && currentPage < pages.length - 1) {
+                goToPage(currentPage + 1);
+            } else if (e.key === 'ArrowLeft' && currentPage > 0) {
+                goToPage(currentPage - 1);
+            }
+        });
+
+        // Image Overlay for Page 3, 4, and 5 photos (FINAL FIX)
+        function openOverlay(cardElem) {
+            const imgElem = cardElem.querySelector('img');
+            overlayImg.src = imgElem.src;
+            overlayImg.alt = imgElem.alt;
+            // Use data-caption from the img element
+            overlayCaption.innerHTML = imgElem.getAttribute('data-caption') || ''; 
+            overlay.classList.add('active');
+            overlayCloseBtn.focus();
+        }
+        function closeOverlay(){
+            overlay.classList.remove('active');
+            if(lastFocusedCard) lastFocusedCard.focus();
+        }
+        
+        // Listeners attached to all .memory-card and .clickable-photo elements
+        memoryCards.forEach(card => {
+            // Click handler on the parent card
+            card.addEventListener('click', () => {
+                lastFocusedCard = card;
+                openOverlay(card);
+            });
+            // Keydown handler on the parent card
+            card.addEventListener('keydown', e => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    lastFocusedCard = e.currentTarget; 
+                    openOverlay(e.currentTarget);
+                }
+            });
+        });
+
+        overlayCloseBtn.addEventListener('click', closeOverlay);
+        overlayCloseBtn.addEventListener('keydown', e => {
+            if (e.key === "Escape") closeOverlay();
+        });
+        overlay.addEventListener('click', (e) => {
+            // Only close if the click is directly on the overlay background
+            if(e.target === overlay) closeOverlay();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape" && overlay.classList.contains('active')) closeOverlay();
+        });
+        
+        // Love Notes Section - add/save/load/delete notes with localStorage (Page 2 - preserved)
+        const loveNoteInput = document.getElementById('loveNoteInput');
+        const addLoveNoteBtn = document.getElementById('addLoveNoteBtn');
+        const loveNotesList = document.getElementById('loveNotesList');
+
+        function saveNotes(notes) {
+            localStorage.setItem('loveNotes', JSON.stringify(notes));
+        }
+        function loadNotes() {
+            const stored = localStorage.getItem('loveNotes');
+            return stored ? JSON.parse(stored) : [];
+        }
+        function renderNotes() {
+            const notes = loadNotes();
+            loveNotesList.innerHTML = '';
+            notes.forEach((note, idx) => {
+                const div = document.createElement('div');
+                div.className = 'note-item';
+                const p = document.createElement('div');
+                p.className = 'note-text';
+                p.textContent = note;
+                const btn = document.createElement('button');
+                btn.className = 'note-del-btn';
+                btn.setAttribute('aria-label', 'Delete love note');
+                btn.textContent = '×';
+                btn.addEventListener('click', () => {
+                    notes.splice(idx, 1);
+                    saveNotes(notes);
+                    renderNotes();
+                });
+                div.appendChild(p);
+                div.appendChild(btn);
+                loveNotesList.appendChild(div);
+            });
+            loveNotesList.scrollTop = loveNotesList.scrollHeight;
+        }
+        addLoveNoteBtn.addEventListener('click', () => {
+            const val = loveNoteInput.value.trim();
+            if (!val) return;
+            const notes = loadNotes();
+            notes.push(val);
+            saveNotes(notes);
+            loveNoteInput.value = '';
+            renderNotes();
+        });
+        renderNotes();
+
+        // UPDATED: Interactive Love Meter Logic (Page 5)
+        const loveMeter = document.getElementById('loveMeter');
+        const loveMeterClickBtn = document.getElementById('loveMeterClickBtn'); 
+        const loveMeterFill = document.getElementById('loveMeterFill');
+        const loveMeterValue = document.getElementById('loveMeterValue');
+        let loveProgress = 0;
+        const clickIncrement = 10;
+        const meterMax = 100;
+
+        function triggerKissBurst() {
+            const burstContainer = document.createElement('div');
+            burstContainer.className = 'kiss-burst';
+            const kissEmojis = ['😘', '💋', '💖', '❤️', '✨'];
+            
+            for (let i = 0; i < 30; i++) {
+                const kiss = document.createElement('span');
+                kiss.textContent = kissEmojis[Math.floor(Math.random() * kissEmojis.length)];
+                
+                // Randomize position and animation delay
+                kiss.style.top = `${Math.random() * 100}vh`;
+                kiss.style.left = `${Math.random() * 100}vw`;
+                kiss.style.animationDelay = `${Math.random() * 0.8}s`;
+                kiss.style.fontSize = `${Math.random() * 4 + 2}rem`;
+
+                burstContainer.appendChild(kiss);
+            }
+            document.body.appendChild(burstContainer);
+
+            // Clean up the burst after animation ends (2 seconds)
+            setTimeout(() => burstContainer.remove(), 2000);
+        }
+
+        function fillLoveMeter() {
+            loveProgress = Math.min(meterMax, loveProgress + clickIncrement);
+            
+            loveMeterFill.style.width = `${loveProgress}%`;
+            loveMeterValue.textContent = `${loveProgress}%`;
+            loveMeter.setAttribute('aria-valuenow', loveProgress);
+
+            if (loveProgress >= meterMax) {
+                triggerKissBurst();
+                // Reset the meter after a short delay
+                setTimeout(() => {
+                    loveProgress = 0;
+                    loveMeterFill.style.width = '0%';
+                    loveMeterValue.textContent = '0%';
+                    loveMeter.setAttribute('aria-valuenow', 0);
+                }, 1500); 
+            }
+        }
+        
+        // Attach the click event to the new button
+        loveMeterClickBtn.addEventListener('click', fillLoveMeter); 
+    </script>
+</body>
+</html>
